@@ -1,0 +1,35 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3307/redaction?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+      enabled: true
+
+python:
+  service:
+    url: http://localhost:5004
+
+jwt:
+  secret: dGhpc19pc19hX3Zlcnlfc2VjdXJlX2FuZF9sb25nX3NlY3JldF9rZXlfZm9yX2p3dF90b2tlbl9nZW5lcmF0aW9uX3dpdGhfaHM1MTJfYWxnb3JpdGht
+
+
+gemini:
+  api:
+    key: AIzaSyBWs8otZSmXjrOBLtN71C8bQZbXlLj0YCU
+

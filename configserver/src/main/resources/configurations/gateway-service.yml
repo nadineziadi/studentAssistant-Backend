@@ -1,0 +1,58 @@
+server:
+  port: 8222
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true  # automatically creates routes for registered services
+      routes:
+        # USER SERVICE ROUTES
+        - id: user-service-auth
+          uri: lb://USER-MANAGEMENT
+          predicates:
+            - Path=/api/auth/**
+
+        # PLAGIARISM SERVICE ROUTES
+        - id: plagiarism-service
+          uri: lb://PLAGIAT-SERVICE
+          predicates:
+            - Path=/api/plagiarism/**
+
+        # THESIS SERVICE ROUTES
+        - id: plagiarism-service-thesis
+          uri: lb://PLAGIAT-SERVICE
+          predicates:
+            - Path=/api/thesis/**
+
+        # REDACTION SERVICE ROUTES
+        - id: redaction-service
+          uri: lb://REDACTION-SERVICE
+          predicates:
+            - Path=/api/redaction/**
+
+        # RESUME SERVICE ROUTES
+        - id: resume-service
+          uri: lb://RESUME-SERVICE
+          predicates:
+            - Path=/api/summarizer/**
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: true
+            max-age: 3600
+
+jwt:
+  secret: dGhpc19pc19hX3Zlcnlfc2VjdXJlX2FuZF9sb25nX3NlY3JldF9rZXlfZm9yX2p3dF90b2tlbl9nZW5lcmF0aW9uX3dpdGhfaHM1MTJfYWxnb3JpdGht
